@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern HTML Form - Full Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- พื้นหลังฟองอากาศเคลื่อนไหว --- */
+        .bubbles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; }
+        .bubbles li { position: absolute; list-style: none; background: rgba(255, 255, 255, 0.1); bottom: -150px; animation: animate 20s linear infinite; border-radius: 50%; }
+        .bubbles li:nth-child(1) { left: 25%; width: 80px; height: 80px; }
+        .bubbles li:nth-child(2) { left: 10%; width: 30px; height: 30px; animation-duration: 12s; }
+        .bubbles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 2s; }
+        @keyframes animate { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; } }
+
+        /* --- กล่องฟอร์ม --- */
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 480px;
+            z-index: 1;
+        }
+
+        /* --- สีฟอนต์หัวข้อ (ไล่เฉดสี) --- */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .form-group { margin-bottom: 18px; position: relative; }
+
+        /* --- สีฟอนต์ Label --- */
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4a4a4a; /* สีเทาเข้มดูแพง */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* สีไอคอน */
+        label i { color: #2575fc; width: 20px; text-align: center; }
+
+        /* --- ช่อง Input --- */
+        .input-with-icon { position: relative; }
+        
+        input[type="text"], input[type="password"], input[type="email"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e1e1e1;
+            border-radius: 12px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            font-family: 'Kanit', sans-serif;
+            background: #fdfdfd;
+            color: #333; /* สีฟอนต์ข้างในช่องกรอก */
+        }
+
+        input:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 10px rgba(37, 117, 252, 0.2);
+            outline: none;
+        }
+
+        /* --- สีฟอนต์ในกลุ่มตัวเลือก --- */
+        .option-label {
+            font-weight: normal;
+            color: #666;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-label:hover { color: #2575fc; }
+
+        /* --- ปุ่มกด --- */
+        .button-area { display: flex; gap: 12px; margin-top: 25px; }
+        
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit { background: linear-gradient(45deg, #11998e, #38ef7d); color: white; }
+        .btn-reset { background: linear-gradient(45deg, #ff416c, #ff4b2b); color: white; }
+        .btn-click { background: #f0f0f0; color: #555; width: 100%; margin-top: 10px; }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+
+    <ul class="bubbles">
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="form-container">
+        <h2><i class="fas fa-edit"></i> HTML FORM</h2>
+        
+        <form>
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Name:</label>
+                <input type="text" placeholder="กรอกชื่อของคุณ">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password:</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-venus-mars"></i> Sex:</label>
+                <div style="display:flex; gap: 20px;">
+                    <label class="option-label"><input type="radio" name="sex"> Male</label>
+                    <label class="option-label"><input type="radio" name="sex"> Female</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-mug-hot"></i> Favorite Drink:</label>
+                <label class="option-label"><input type="checkbox"> Coffee</label>
+                <label class="option-label"><input type="checkbox"> Tea</label>
+                <label class="option-label"><input type="checkbox"> Lemon tea</label> 
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-car"></i> Choose a car:</label>
+                <select>
+                    <option>Volvo</option>
+                    <option>BMW</option>
+                    <option>Tesla</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Address:</label>
+                <textarea rows="2" placeholder="ที่อยู่ปัจจุบัน..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-calendar-alt"></i> Birthday:</label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email:</label>
+                <input type="email" placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-file-upload"></i> Select a file:</label>
+                <input type="file" style="border:none; background:none;">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-mouse-pointer"></i> Action:</label>
+                <button type="button" class="btn btn-click" onclick="alert('ยินดีต้อนรับครับ!')">
+                    Click Me!
+                </button>
+            </div>
+
+            <div class="button-area">
+                <button type="submit" class="btn btn-submit"><i class="fas fa-paper-plane"></i> Submit</button>
+                <button type="reset" class="btn btn-reset"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
